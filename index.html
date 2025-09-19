@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>GPS Test</title>
+</head>
+<body>
+  <h1>GPS-Test</h1>
+  <p id="location">Standort wird geladen...</p>
+
+  <script>
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          document.getElementById("location").innerText =
+            "Breite: " + position.coords.latitude +
+            ", Länge: " + position.coords.longitude;
+        },
+        function (error) {
+          document.getElementById("location").innerText =
+            "Fehler: " + error.message;
+        }
+      );
+    } else {
+      document.getElementById("location").innerText =
+        "Geolocation wird nicht unterstützt.";
+    }
+  </script>
+</body>
+</html>
